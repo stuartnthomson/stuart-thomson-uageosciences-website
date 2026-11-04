@@ -467,8 +467,8 @@ wsp_slideshow.prototype.calculateFade = function(now)
 		
 		// same for pages
 		
-		this.setAlpha(currentImageAlpha, currentPage);
-		this.setAlpha(lastImageAlpha, lastShownPage);	
+		this.setAlpha(currentImageAlpha, currentPage, true);
+		this.setAlpha(lastImageAlpha, lastShownPage, true);	
 	}
 	
 	// update indicator
@@ -495,13 +495,21 @@ wsp_slideshow.prototype.onFrame = function()
 }	
 
 
-wsp_slideshow.prototype.setAlpha = function(alpha, img)
+wsp_slideshow.prototype.setAlpha = function(alpha, img, alsoUpdateDisplayBasedOnOpacity)
 {
 	if (img)
 	{
 		img.style.filter="Alpha(Opacity="+(alpha*100)+")";
 		img.style.MozOpacity = alpha;
 		img.style.opacity = alpha;
+		
+		if (alsoUpdateDisplayBasedOnOpacity)
+		{
+			if (alpha < 0.1)
+				img.style.display = 'none';
+			else
+				img.style.display = 'block';
+		}
 	}
 }
 
